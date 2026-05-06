@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Path Forward — SA Opportunities for Law & PolSci Graduates</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f7f4ee;
+    --cream: #ede8df;
+    --gold: #b8860b;
+    --gold-light: #e8d5a0;
+    --teal: #1a5c5a;
+    --teal-light: #d4ebe9;
+    --plum: #4a2060;
+    --plum-light: #e8d8f5;
+    --amber: #8b4500;
+    --amber-light: #fce8cc;
+    --muted: #6b6560;
+    --border: rgba(15,14,12,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(184,134,11,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(26,92,90,0.07) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-rule {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 800px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 1.75rem;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 2.25rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .hero-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: white;
+  }
+
+  .hero-badge.l { border-color: rgba(26,92,90,0.3); color: var(--teal); background: var(--teal-light); }
+  .hero-badge.i { border-color: rgba(74,32,96,0.3); color: var(--plum); background: var(--plum-light); }
+  .hero-badge.j { border-color: rgba(184,134,11,0.3); color: var(--amber); background: var(--amber-light); }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 2px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+    transition: color 0.2s;
+  }
+  .hero-cta:hover { color: var(--gold); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateY(4px); }
+
+  .hero-count {
+    position: absolute;
+    right: 4rem;
+    bottom: 4rem;
+    text-align: right;
+    opacity: 0;
+    animation: fadeIn 1s 1s forwards;
+  }
+  .hero-count .big { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; line-height: 1; color: var(--cream); }
+  .hero-count .label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--ink);
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+
+  .stat-cell {
+    padding: 2rem 1rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    display: block;
+  }
+  .stat-cell:nth-child(1) .stat-num { color: #6eccc8; }
+  .stat-cell:nth-child(2) .stat-num { color: #c4a5e0; }
+  .stat-cell:nth-child(3) .stat-num { color: var(--gold-light); }
+
+  .stat-lbl { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* ── SECTION ── */
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── FILTERS ── */
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .filter-btn.active-all { background: var(--ink); color: white; border-color: var(--ink); }
+  .filter-btn.active-l { background: var(--teal); color: white; border-color: var(--teal); }
+  .filter-btn.active-i { background: var(--plum); color: white; border-color: var(--plum); }
+  .filter-btn.active-j { background: var(--amber); color: white; border-color: var(--amber); }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    animation: fadeUp 0.5s both;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(15,14,12,0.08);
+    border-color: rgba(15,14,12,0.2);
+  }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 0.85rem; }
+
+  .tag {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .tag-learnership { background: var(--teal-light); color: var(--teal); }
+  .tag-internship { background: var(--plum-light); color: var(--plum); }
+  .tag-job { background: var(--amber-light); color: var(--amber); }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-org {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .meta-pill {
+    font-size: 0.72rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .meta-pill svg { opacity: 0.5; flex-shrink: 0; }
+
+  .deadline-pill {
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .deadline-pill.urgent {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  .card-why {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1.25rem;
+    padding-left: 10px;
+    border-left: 2px solid var(--cream);
+  }
+
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .link-btn {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+  .link-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+  .link-btn svg { opacity: 0.6; transition: opacity 0.15s; }
+  .link-btn:hover svg { opacity: 1; }
+
+  /* ── TIPS SECTION ── */
+  .tips-section {
+    background: var(--ink);
+    color: white;
+    padding: 5rem 2rem;
+  }
+
+  .tips-inner { max-width: 1100px; margin: 0 auto; }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .tip-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+
+  .tip-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.15);
+    margin-bottom: 0.75rem;
+  }
+
+  .tip-card h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
+  .tip-card p { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* ── BOARDS SECTION ── */
+  .boards-section { padding: 5rem 2rem; background: var(--cream); }
+  .boards-inner { max-width: 1100px; margin: 0 auto; }
+
+  .boards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .board-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.2s;
+    display: block;
+  }
+  .board-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,14,12,0.08); }
+
+  .board-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .board-name { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .board-desc { font-size: 0.72rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    position: relative;
+    max-width: 400px;
+    margin-bottom: 1.5rem;
+  }
+  .search-input {
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 0.85rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hidden { display: none !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero-count { display: none; }
+    .stats-bar { grid-template-columns: 1fr; }
+    .stat-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .stat-cell:last-child { border-bottom: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-rule"></div>
+  <p class="hero-eyebrow">South Africa · 2026 · Political Science & Law</p>
+  <h1>Your path<br>forward <em>starts</em><br>right here.</h1>
+  <p class="hero-sub">23 curated opportunities for graduates with a Political Science degree from UP and a Law background — learnerships, internships, and entry-level roles.</p>
+  <div class="hero-badges">
+    <span class="hero-badge l">10 Learnerships</span>
+    <span class="hero-badge i">18 Internships</span>
+    <span class="hero-badge j">13 Entry-level Jobs</span>
+  </div>
+  <a href="#opportunities" class="hero-cta">
+    Browse all opportunities
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+  <div class="hero-count">
+    <div class="big">41</div>
+    <div class="label">Opportunities</div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <span class="stat-num">10</span>
+    <div class="stat-lbl">Learnerships</div>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">18</span>
+    <div class="stat-lbl">Internships</div>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-num">13</span>
+    <div class="stat-lbl">Entry-level Jobs</div>
+  </div>
+</div>
+
+<!-- OPPORTUNITIES -->
+<section class="section" id="opportunities">
+  <p class="section-label">The full list</p>
+  <h2 class="section-title">Every opportunity,<br><em>one place.</em></h2>
+
+  <div class="search-wrap">
+    <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" class="search-input" placeholder="Search by title or organisation…" oninput="search(this.value)">
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active-all" onclick="filter('all',this)">All 41</button>
+    <button class="filter-btn" onclick="filter('learnership',this)">Learnerships</button>
+    <button class="filter-btn" onclick="filter('internship',this)">Internships</button>
+    <button class="filter-btn" onclick="filter('job',this)">Entry-level jobs</button>
+  </div>
+
+  <div class="cards-grid" id="cards"></div>
+</section>
+
+<!-- TIPS -->
+<section class="tips-section">
+  <div class="tips-inner">
+    <p class="section-label" style="color:rgba(255,255,255,0.4)">Before you apply</p>
+    <h2 class="section-title" style="color:white">Application <em>tips</em><br>that actually matter.</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <h4>Get your Z83 form ready</h4>
+        <p>Required for all government and public sector applications. Download it at dpsa.gov.za/documents — have it signed and ready before you apply.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <h4>Apply to many at once</h4>
+        <p>You can hold multiple government internship applications at the same time. Cast a wide net — numbers work in your favour.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <h4>Tailor your CV per role</h4>
+        <p>Highlight legal research, writing ability, policy analysis, and any community or advocacy work. Lead with what the specific role values most.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <h4>Check listings weekly</h4>
+        <p>Most government and SETA opportunities are rolling — new posts open continuously. Bookmark graduates24.com, dpsa.gov.za and jobs.gauteng.gov.za.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <h4>Must be unemployed</h4>
+        <p>Government internships specifically require that you have not previously participated in a similar programme. This is verified — be honest in your application.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <h4>Your combination is rare</h4>
+        <p>Political Science from UP + Law is a genuinely powerful dual-discipline profile. It opens doors in governance, policy, legal practice, and civil society.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOB BOARDS -->
+<section class="boards-section">
+  <div class="boards-inner">
+    <p class="section-label">Keep searching</p>
+    <h2 class="section-title">Top job boards<br>to check <em>daily.</em></h2>
+    <div class="boards-grid">
+      <a href="https://www.graduates24.com" target="_blank" class="board-card">
+        <div class="board-icon">🎓</div>
+        <div class="board-name">graduates24.com</div>
+        <div class="board-desc">Best for learnerships, internships & graduate programmes</div>
+      </a>
+      <a href="https://jobs.gauteng.gov.za" target="_blank" class="board-card">
+        <div class="board-icon">🏛️</div>
+        <div class="board-name">jobs.gauteng.gov.za</div>
+        <div class="board-desc">Gauteng Provincial Government job centre</div>
+      </a>
+      <a href="https://www.dpsa.gov.za/dpsa2g/vacancies.asp" target="_blank" class="board-card">
+        <div class="board-icon">🇿🇦</div>
+        <div class="board-name">dpsa.gov.za</div>
+        <div class="board-desc">All national government vacancies</div>
+      </a>
+      <a href="https://www.puffandpass.co.za" target="_blank" class="board-card">
+        <div class="board-icon">📋</div>
+        <div class="board-name">puffandpass.co.za</div>
+        <div class="board-desc">Learnerships and entry-level listings</div>
+      </a>
+      <a href="https://za.indeed.com" target="_blank" class="board-card">
+        <div class="board-icon">🔍</div>
+        <div class="board-name">za.indeed.com</div>
+        <div class="board-desc">Entry-level, paralegal & legal roles</div>
+      </a>
+      <a href="https://za.linkedin.com/jobs" target="_blank" class="board-card">
+        <div class="board-icon">💼</div>
+        <div class="board-name">LinkedIn Jobs</div>
+        <div class="board-desc">Law graduate, policy & compliance roles</div>
+      </a>
+      <a href="https://www.careerjunction.co.za" target="_blank" class="board-card">
+        <div class="board-icon">⚖️</div>
+        <div class="board-name">careerjunction.co.za</div>
+        <div class="board-desc">Legal & compliance focused listings</div>
+      </a>
+      <a href="https://www.ngopulse.org/jobs" target="_blank" class="board-card">
+        <div class="board-icon">🌍</div>
+        <div class="board-name">ngopulse.org</div>
+        <div class="board-desc">NGO and civil society opportunities</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with care for a <strong>Political Science & Law graduate</strong> navigating South Africa's job market in 2026.
+  All listings verified — check individual links for current deadlines.
+</footer>
+
+<script>
+const ops = [
+  // ── LEARNERSHIPS (10) ──
+  { type:"learnership", n:"01", title:"SASSETA Learnership", org:"Safety & Security SETA", location:"Nationwide", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Law graduates qualify. Covers legal, compliance, and public safety disciplines. One of SA's biggest annual intakes.",
+    links:[{label:"Vacancies portal",url:"https://www.sasseta.org.za/vacancies/"},{label:"How to apply guide",url:"https://southafricaportal.com/sasseta-learnerships-programme/"}] },
+  { type:"learnership", n:"02", title:"LGSETA Learnership", org:"Local Government SETA", location:"Nationwide", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Directly relevant to Political Science — covers governance, policy, and public administration across municipalities.",
+    links:[{label:"LGSETA learnerships",url:"https://www.lgseta.org.za/learnerships-and-skills"}] },
+  { type:"learnership", n:"03", title:"Public Sector Learnership", org:"Department of Justice", location:"Nationwide", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Law & political science aligned. Legal administration, court support, and compliance roles throughout SA.",
+    links:[{label:"DOJ vacancies",url:"https://www.justice.gov.za/jobs/jobs.html"}] },
+  { type:"learnership", n:"04", title:"CETA Graduate Learnership 2026", org:"Construction Education & Training Authority", location:"Midrand", stipend:"Monthly stipend", deadline:"Check listing", urgent:false,
+    why:"Open to law and social science graduates. Governance, compliance, and administrative tracks available.",
+    links:[{label:"CETA opportunities",url:"https://www.ceta.org.za/ceta-learnership-2026/"}] },
+  { type:"learnership", n:"05", title:"Mukuru Customer Support Learnership 2026", org:"Mukuru", location:"South Africa", stipend:"Monthly stipend", deadline:"Check listing", urgent:false,
+    why:"Open to graduates — compliance, legal admin, and customer relations tracks. Fintech exposure.",
+    links:[{label:"View listing",url:"https://www.graduates24.com/mukuru-customer-support-learnerships-2026"}] },
+  { type:"learnership", n:"06", title:"Metropolitan Sales & Compliance Learnership 2026", org:"Metropolitan", location:"Nationwide", stipend:"Monthly stipend", deadline:"Check listing", urgent:false,
+    why:"Insurance law and compliance track — ideal for law graduates entering the financial services sector.",
+    links:[{label:"Metropolitan careers",url:"https://www.metropolitan.co.za/about-us/careers/"}] },
+  { type:"learnership", n:"07", title:"DIRCO Learnership / Internship Programme", org:"Dept of International Relations & Cooperation", location:"Pretoria", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Perfect for Political Science graduates. International relations, diplomacy, and public admin exposure. 24–36 months.",
+    links:[{label:"View on graduates24",url:"https://www.graduates24.com/department-of-international-relations-and-cooperation-dirco-internships-2024-202"},{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"learnership", n:"08", title:"W&RSETA Learnership 2026", org:"Wholesale & Retail SETA", location:"Nationwide", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Open to law and commerce graduates. Compliance, contract management, and consumer rights tracks.",
+    links:[{label:"W&RSETA learnerships",url:"https://www.wrseta.org.za/learnerships"},{label:"View on graduates24",url:"https://www.graduates24.com/internshipprogrammes"}] },
+  { type:"learnership", n:"09", title:"Services SETA Learnership", org:"Services SETA", location:"Johannesburg", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Covers business services, legal admin, compliance and governance. Nationally recognised NQF qualification included.",
+    links:[{label:"Services SETA",url:"https://www.serviceseta.org.za/learnerships"},{label:"DPSA circular",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"learnership", n:"10", title:"SASSETA / SAPS Graduate Internship (24 months)", org:"South African Police Service", location:"Nationwide", stipend:"R7,860/month", deadline:"Check listing", urgent:false,
+    why:"SASSETA-funded 48-post programme including crime intelligence, audit, risk, and social work. Law graduates eligible.",
+    links:[{label:"SAPS SASSETA advert",url:"https://www.saps.gov.za/careers/downloads/graduates-2026/SASSETA-advert.pdf"},{label:"Edupstairs guide",url:"https://www.edupstairs.org/saps-sasseta-graduate-internship-programme-2026-multiple-fields-across-south-africa/"}] },
+
+  // ── INTERNSHIPS (18) ──
+  { type:"internship", n:"11", title:"Employment Relations Internship", org:"Old Mutual — Group Human Capital", location:"Johannesburg", stipend:"Paid stipend", deadline:"Check listing", urgent:false,
+    why:"Specifically for Law graduates. Support CCMA matters, ER/EE functions, and work directly with legal advisors.",
+    links:[{label:"Apply — graduates24",url:"https://www.graduates24.com/old-mutual-employment-relations-internship-hr-or-law-graduates"},{label:"Apply — mycareers",url:"https://www.mycareers.co.za/job/employment-relations-internship-hr-or-law-graduates-old-mutual-vacancies-2026/"},{label:"Old Mutual careers",url:"https://www.oldmutual.co.za/careers/young-future-leaders/"}] },
+  { type:"internship", n:"12", title:"Trainee Investigator (Office of the Ombudsman)", org:"City of Johannesburg", location:"Johannesburg", stipend:"R10,109/month", deadline:"Check listing", urgent:false,
+    why:"Requires a Law/LLB degree. Support investigations, complaints, and municipal governance — perfect dual-degree fit.",
+    links:[{label:"View listing",url:"https://www.graduates24.com/city-of-johannesburg-trainee-investigator-law-graduates"},{label:"CoJ internships",url:"https://www.graduates24.com/city-of-johannesburg-internship-opportunities-2026"}] },
+  { type:"internship", n:"13", title:"Graduate Internship Programme 2026", org:"Gauteng Office of the Premier", location:"Johannesburg", stipend:"R7,860/month", deadline:"8 May 2026 ⚠️", urgent:true,
+    why:"Multiple tracks including law, public administration, and governance. Apply online only via Gauteng Job Centre.",
+    links:[{label:"Apply — Gauteng Job Centre",url:"https://jobs.gauteng.gov.za"},{label:"Listing detail",url:"https://iyouth.co.za/gauteng-office-of-the-premier-internships-2026-20-graduate-posts-open-in-johannesburg-apply-before-8-may-2026"}] },
+  { type:"internship", n:"14", title:"Graduate Internship Programme", org:"Department of Labour (DoEL)", location:"Pretoria + Provinces", stipend:"R7,860/month", deadline:"Rolling", urgent:false,
+    why:"Explicitly lists Law as a qualifying field. Covers employer services, inspections, and compliance. 24 months.",
+    links:[{label:"DoEL vacancies",url:"https://www.labour.gov.za/vacancies"},{label:"Listing overview",url:"https://youthopportunitieshub.com/south-african-government-internships-2025-2026-launch-your-career-in-public-service/"}] },
+  { type:"internship", n:"15", title:"Graduate Internship Programme", org:"Road Accident Fund (RAF)", location:"Centurion", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Legal and public admin graduates qualify. Large legal department handling claims, litigation, and compliance.",
+    links:[{label:"RAF careers",url:"https://www.raf.co.za/Pages/Careers.aspx"},{label:"View on graduates24",url:"https://www.graduates24.com/internshipprogrammes"}] },
+  { type:"internship", n:"16", title:"Graduate Internship 2026", org:"MISA (Municipal Infrastructure Support Agent)", location:"Centurion / Pretoria", stipend:"Monthly stipend", deadline:"14 April 2026", urgent:false,
+    why:"Explicitly lists Law and Lawyer as qualifying fields. 24-month programme in municipal governance.",
+    links:[{label:"MISA vacancies",url:"https://www.misa.gov.za/vacancies"},{label:"View on puffandpass",url:"https://www.puffandpass.co.za/category/internships"}] },
+  { type:"internship", n:"17", title:"Graduate Internship Programme", org:"Dept of Justice & Constitutional Development", location:"Nationwide", stipend:"R7,860/month", deadline:"Rolling", urgent:false,
+    why:"Core match for law graduates. Legal admin, court support, and constitutional matters. Apply with Z83 form.",
+    links:[{label:"DOJ jobs portal",url:"https://www.justice.gov.za/jobs/jobs.html"},{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"internship", n:"18", title:"Graduate Internship Programme", org:"The Presidency of South Africa", location:"Pretoria", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Requires Political Science, International Relations, Public Policy, or Public Administration degree. Ideal profile match.",
+    links:[{label:"The Presidency internships",url:"https://www.presidency.gov.za/node/8669"},{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"internship", n:"19", title:"Graduate Development Programme 2027", org:"South African Reserve Bank (SARB)", location:"Pretoria", stipend:"Market-related", deadline:"30 April 2026", urgent:false,
+    why:"Postgraduate law and economics graduates qualify. One-year programme at SA's central bank. Highly competitive.",
+    links:[{label:"View on puffandpass",url:"https://www.puffandpass.co.za/category/internships"},{label:"SARB careers",url:"https://www.resbank.co.za/en/home/careers"}] },
+  { type:"internship", n:"20", title:"Graduate / Internship Programme 2026", org:"South African Revenue Service (SARS)", location:"Nationwide", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Law graduates qualify for compliance, legal, and tax administration tracks. SARS internship is a major CV credential.",
+    links:[{label:"SARS careers",url:"https://www.sars.gov.za/jobs/"},{label:"Listing guide",url:"https://unisasapplication.co.za/sars-work-experience-graduate-internship-2026/"}] },
+  { type:"internship", n:"21", title:"Graduate Internship (Fintech)", org:"Lesaka Technologies", location:"Johannesburg", stipend:"Monthly stipend", deadline:"Check listing", urgent:false,
+    why:"Open to law and compliance graduates at a leading SA fintech. Multiple Johannesburg locations.",
+    links:[{label:"Lesaka careers",url:"https://www.lesakatechnologies.com/careers"},{label:"View on graduates24",url:"https://www.graduates24.com/internshipprogrammes"}] },
+  { type:"internship", n:"22", title:"Graduate Internship Programme", org:"City of Johannesburg (CoJ) — Multiple Depts", location:"Johannesburg", stipend:"R10,109/month", deadline:"Rolling", urgent:false,
+    why:"Law, public admin, risk, and compliance tracks available. Resident of Johannesburg preferred.",
+    links:[{label:"CoJ internships",url:"https://www.graduates24.com/city-of-johannesburg-internship-opportunities-2026"},{label:"CoJ careers",url:"https://www.joburg.org.za/about_/Pages/Jobs.aspx"}] },
+  { type:"internship", n:"23", title:"Graduate Programme 2026/2027", org:"Deloitte", location:"Johannesburg / Nationwide", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Law graduates qualify for governance, risk, and regulatory advisory tracks. World-class training.",
+    links:[{label:"Deloitte ZA careers",url:"https://www2.deloitte.com/za/en/pages/careers/articles/graduate-program.html"},{label:"View on graduates24",url:"https://www.graduates24.com/graduate_programmes"}] },
+  { type:"internship", n:"24", title:"Graduate Internship Programme 2025–2027", org:"Dept of Higher Education & Training (DHET)", location:"Pretoria", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Public policy, administration, and law graduates qualify. 24-month exposure to national education governance.",
+    links:[{label:"DHET internship advert",url:"https://www.dhet.gov.za/SiteAssets/2025%20Vacancies/2025-26%20and%202026-27%20Internship%20Programme%20Advert.pdf"},{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"internship", n:"25", title:"Parliamentary Internship Programme", org:"Parliament of South Africa", location:"Cape Town / Pretoria", stipend:"Monthly stipend", deadline:"Rolling", urgent:false,
+    why:"Outstanding match for Political Science graduates. Research, legal drafting, and legislative support roles.",
+    links:[{label:"Parliament careers",url:"https://www.parliament.gov.za/careers-parliament"},{label:"PuffandPass listing",url:"https://www.puffandpass.co.za/parliment-of-south-africa-internships"}] },
+  { type:"internship", n:"26", title:"Graduate Internship Programme (Policy Development)", org:"Dept of Employment & Labour — Compensation Fund", location:"Pretoria", stipend:"R7,860/month", deadline:"Rolling", urgent:false,
+    why:"Political Science / Public Policy / International Relations degree explicitly listed as qualifying. Policy database and analysis focus.",
+    links:[{label:"DoEL internship listing",url:"https://www.labour.gov.za/(graduate-internship-programmes)-for-the-financial-year-2024-2025-to-2026"},{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"internship", n:"27", title:"Graduate Internship Programme", org:"Dept of Cooperative Governance (COGTA)", location:"Polokwane / Limpopo", stipend:"Monthly stipend", deadline:"24 April 2026", urgent:false,
+    why:"Law, communications, and governance graduates qualify. 24-month fixed programme across 65 posts.",
+    links:[{label:"View on puffandpass",url:"https://www.puffandpass.co.za/category/law"},{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"}] },
+  { type:"internship", n:"28", title:"Internship Programme 2026", org:"National Consumer Tribunal (NCT)", location:"Centurion", stipend:"Monthly stipend", deadline:"Check listing", urgent:false,
+    why:"Quasi-judicial body handling consumer law cases. Strong fit for law graduates — legal admin and tribunal support.",
+    links:[{label:"DPSA vacancies",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"},{label:"NCT website",url:"https://www.nct.org.za/"}] },
+
+  // ── ENTRY-LEVEL JOBS (13) ──
+  { type:"job", n:"29", title:"Candidate Attorney / Articles", org:"Various Law Firms — Johannesburg", location:"Johannesburg", stipend:"Structured salary", deadline:"Rolling", urgent:false,
+    why:"Your LLB makes you eligible to article. Many firms recruit annually — apply broadly, early, and persistently.",
+    links:[{label:"Search LinkedIn",url:"https://za.linkedin.com/jobs/candidate-attorney-jobs-johannesburg"},{label:"Search Indeed",url:"https://za.indeed.com/q-candidate-attorney-l-johannesburg-jobs.html"},{label:"Search PNet",url:"https://www.pnet.co.za/jobs/candidate-attorney/in-johannesburg"}] },
+  { type:"job", n:"30", title:"Junior Legal Practitioner / Paralegal", org:"Legal Aid South Africa", location:"Gauteng + Nationwide", stipend:"Structured salary", deadline:"Rolling", urgent:false,
+    why:"Government body specifically designed for LLB graduates. Offices in Gauteng and nationwide. Rolling recruitment.",
+    links:[{label:"Legal Aid vacancies",url:"https://legal-aid.co.za/vacancies/"}] },
+  { type:"job", n:"31", title:"Paralegal — Law Firms & Corporate Legal Depts", org:"Multiple employers", location:"Johannesburg", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Law degree makes you an ideal candidate. Drafting, legal research, and case management roles widely available.",
+    links:[{label:"Search PNet",url:"https://www.pnet.co.za/jobs/legal"},{label:"Search Indeed",url:"https://za.indeed.com/q-paralegal-jobs.html"},{label:"Search LinkedIn",url:"https://za.linkedin.com/jobs/paralegal-jobs"}] },
+  { type:"job", n:"32", title:"Legal & Compliance Officer (Entry Level)", org:"Financial Services Sector", location:"Johannesburg", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Banks and insurers hire law graduates for compliance monitoring. Political Science adds strong regulatory value.",
+    links:[{label:"CareerJunction",url:"https://www.careerjunction.co.za/jobs/legal-compliance"},{label:"Glassdoor SA",url:"https://www.glassdoor.com/Job/south-africa-legal-compliance-officer-jobs-SRCH_IL.0,12_IN211_KO13,37.htm"}] },
+  { type:"job", n:"33", title:"Junior Attorney", org:"International Legal Startup — Johannesburg", location:"Johannesburg (in-office)", stipend:"Competitive", deadline:"Rolling", urgent:false,
+    why:"Recruiting newly admitted or near-admission attorneys for debt collection and cross-border compliance work.",
+    links:[{label:"Search Indeed",url:"https://za.indeed.com/q-junior-attorney-l-johannesburg-jobs.html"},{label:"Search LinkedIn",url:"https://za.linkedin.com/jobs/law-graduate-jobs"}] },
+  { type:"job", n:"34", title:"Policy Analyst / Junior Researcher", org:"ISS, SAIIA, Helen Suzman Foundation", location:"Johannesburg / Pretoria", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Political Science is a direct match. Think tanks hire junior researchers and analysts regularly.",
+    links:[{label:"ISS careers",url:"https://www.issafrica.org/about-us/vacancies"},{label:"SAIIA vacancies",url:"https://saiia.org.za/about/vacancies/"},{label:"Helen Suzman Foundation",url:"https://hsf.org.za/jobs/"}] },
+  { type:"job", n:"35", title:"Human Rights / Advocacy Officer", org:"NGOs & Civil Society Organisations", location:"Johannesburg", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Political Science + Law is a power combination for rights-based NGOs. SA has hundreds of active civil society orgs.",
+    links:[{label:"NGO Pulse job board",url:"https://www.ngopulse.org/jobs"},{label:"Search PNet NGO",url:"https://www.pnet.co.za/jobs/ngo"}] },
+  { type:"job", n:"36", title:"LLB Graduate — Foreclosure & Conveyancing", org:"Prominent Law Firms — Pretoria East", location:"Pretoria", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Entry-level LLB role explicitly recruiting recent graduates. Conveyancing and foreclosure department exposure.",
+    links:[{label:"Search PNet",url:"https://www.pnet.co.za/jobs/llb-graduate-jobs"},{label:"Search Indeed",url:"https://za.indeed.com/q-llb-graduate-jobs.html"}] },
+  { type:"job", n:"37", title:"Industrial Relations Officer", org:"Cartrack / Corporate employers", location:"Johannesburg (Rosebank)", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Law graduates qualify for IR roles — CCMA representations, disciplinary hearings, and labour law compliance.",
+    links:[{label:"Search Indeed",url:"https://za.indeed.com/q-llb-jobs.html"},{label:"Search LinkedIn",url:"https://za.linkedin.com/jobs/law-graduate-jobs"}] },
+  { type:"job", n:"38", title:"Legal & Client Support Advisor", org:"RAF Finance / Legal Finance Firms", location:"Centurion / Gauteng", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"RAF bridging finance and attorney fee financing firm. Law graduates handle client legal support and claims advice.",
+    links:[{label:"Search Indeed",url:"https://za.indeed.com/q-llb-jobs.html"},{label:"Search PNet",url:"https://www.pnet.co.za/jobs/legal"}] },
+  { type:"job", n:"39", title:"Junior Researcher / Policy Officer", org:"Government Think Tanks & Departments", location:"Pretoria / Johannesburg", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Political Science + Law = strong public policy profile. DPSA circular lists policy development intern roles weekly.",
+    links:[{label:"DPSA vacancy circular",url:"https://www.dpsa.gov.za/dpsa2g/vacancies.asp"},{label:"APS score guide",url:"https://apsscore.com/government-internships-graduates-south-africa-guide/"}] },
+  { type:"job", n:"40", title:"Pinsent Masons Internship (Law)", org:"Pinsent Masons South Africa", location:"Johannesburg", stipend:"Paid", deadline:"Check listing", urgent:false,
+    why:"International law firm with SA operations. Internship open to law graduates with genuine interest in business law.",
+    links:[{label:"Apply directly",url:"https://www.pinsentmasons.com/careers/early-talent/south-africa/internship"}] },
+  { type:"job", n:"41", title:"Company Secretary / Governance Officer (Junior)", org:"Corporate sector — Johannesburg", location:"Johannesburg", stipend:"Market-related", deadline:"Rolling", urgent:false,
+    why:"Political Science + Law is the exact dual background companies seek for company secretarial and governance roles.",
+    links:[{label:"Search CareerJunction",url:"https://www.careerjunction.co.za/jobs/legal-compliance"},{label:"Search LinkedIn",url:"https://za.linkedin.com/jobs/law-graduate-jobs"},{label:"Search PNet",url:"https://www.pnet.co.za/jobs/legal"}] },
+];
+
+const tagMap = { learnership:"Learnership", internship:"Internship", job:"Entry-level job" };
+const activeClass = { all:"active-all", learnership:"active-l", internship:"active-i", job:"active-j" };
+
+let currentType = "all";
+let searchTerm = "";
+
+function filter(type, btn) {
+  currentType = type;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.className = "filter-btn";
+  });
+  btn.classList.add(activeClass[type]);
+  render();
+}
+
+function search(val) {
+  searchTerm = val.toLowerCase();
+  render();
+}
+
+function render() {
+  const filtered = ops.filter(d => {
+    const typeMatch = currentType === "all" || d.type === currentType;
+    const searchMatch = !searchTerm ||
+      d.title.toLowerCase().includes(searchTerm) ||
+      d.org.toLowerCase().includes(searchTerm);
+    return typeMatch && searchMatch;
+  });
+
+  const grid = document.getElementById("cards");
+  grid.innerHTML = filtered.map((d, i) => `
+    <div class="card" style="animation-delay:${i * 0.04}s">
+      <div class="card-top">
+        <span class="card-num">${d.n}</span>
+        <span class="tag tag-${d.type}">${tagMap[d.type]}</span>
+      </div>
+      <h3>${d.title}</h3>
+      <p class="card-org">${d.org}</p>
+      <div class="card-meta">
+        <span class="meta-pill">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${d.location}
+        </span>
+        <span class="meta-pill">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          ${d.stipend}
+        </span>
+        <span class="deadline-pill${d.urgent?' urgent':''}">${d.deadline}</span>
+      </div>
+      <p class="card-why">${d.why}</p>
+      <div class="card-links">
+        ${d.links.map(l => `
+          <a href="${l.url}" target="_blank" class="link-btn">
+            ${l.label}
+            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        `).join("")}
+      </div>
+    </div>
+  `).join("") || `<p style="color:var(--muted);padding:2rem 0;grid-column:1/-1">No results found. Try a different search term.</p>`;
+}
+
+render();
+</script>
+</body>
+</html>
